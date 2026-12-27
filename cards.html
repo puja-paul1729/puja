@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Make a card, Promita Paul Puja</title>
+    <meta name="description" content="Make a card with a picture of Promita and a verse, or write your own wish for her.">
+    <meta name="theme-color" content="#f5efe6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Instrument+Serif&family=Karla:wght@400;500&family=Mrs+Saint+Delafield&family=Galada&family=Tiro+Bangla&family=Atma:wght@500&family=Alkatra:wght@500&family=Hind+Siliguri:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23c22a3a' d='M20 35C8 26 3 19 5 12 8 4 17 6 20 14 23 6 33 4 35 12 37 20 31 27 20 35Z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+    <header class="card-top">
+        <a class="card-home" href="index.html">Promita</a>
+        <a href="index.html#beauty">Back to the pictures</a>
+    </header>
+
+    <main class="studio" id="studio" data-mode="verse" data-panel="words">
+        <h1>Make a card</h1>
+        <div class="tabs">
+            <button type="button" data-mode="verse" aria-pressed="true">Verse card</button>
+            <button type="button" data-mode="wish" aria-pressed="false">Wish me</button>
+        </div>
+
+        <div class="desk">
+            <div class="card" id="card">
+                <canvas id="canvas" width="1080" height="1512" role="img" aria-label="Your card"></canvas>
+                <img id="finished" alt="Your finished card" hidden>
+                <button class="mover photo-mover" id="photo-mover" type="button" aria-label="Move your photo inside its frame: drag it, or use the arrow keys." hidden></button>
+                <button class="mover" id="mover" type="button" aria-label="Move the words: drag them, or use the arrow keys. Press Enter to change them."></button>
+            </div>
+            <p class="hint">Drag the words, or tap them to write.</p>
+        </div>
+
+        <!-- phones show one of these at a time -->
+        <div class="tools">
+            <button type="button" data-panel="picture" aria-pressed="false">Picture</button>
+            <button type="button" data-panel="words" aria-pressed="true">Words</button>
+            <button type="button" data-panel="style" aria-pressed="false">Style</button>
+        </div>
+
+        <div class="panels">
+            <section class="panel" data-panel="picture">
+                <h2>Picture</h2>
+                <div class="picks" data-for="verse" role="group" aria-label="Pick a picture"></div>
+                <div class="picks" data-for="wish" role="group" aria-label="Pick a picture"></div>
+                <input id="photo-file" type="file" accept="image/*" hidden>
+                <div class="photo-tools" id="photo-tools" hidden>
+                    <div class="panel-head">
+                        <label for="zoom">Zoom your photo</label>
+                        <button class="plain" id="photo-change" type="button">Change photo</button>
+                    </div>
+                    <input id="zoom" type="range" min="100" max="350" step="5" value="100">
+                    <span class="label" id="ground-label">Card colour</span>
+                    <div class="colours" id="grounds" role="group" aria-labelledby="ground-label"></div>
+                    <p>Drag the photo to move it. It stays on your device.</p>
+                </div>
+            </section>
+
+            <section class="panel" data-panel="words">
+                <div class="panel-head">
+                    <h2>Words</h2>
+                    <button class="plain" id="own" type="button">Write my own</button>
+                </div>
+                <label for="text">Verse or message</label>
+                <textarea id="text" rows="4" maxlength="300" placeholder="বাংলা or English"></textarea>
+                <div class="pair">
+                    <div>
+                        <label for="heading">Title</label>
+                        <input id="heading" type="text" maxlength="40" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="signed" id="signed-label">Poet, or your name</label>
+                        <input id="signed" type="text" maxlength="40" autocomplete="off">
+                    </div>
+                </div>
+                <label for="small">Small line under it</label>
+                <input id="small" type="text" maxlength="180" autocomplete="off">
+            </section>
+
+            <section class="panel" data-panel="style">
+                <div class="panel-head">
+                    <h2>Style</h2>
+                    <button class="plain" id="reset" type="button">Reset</button>
+                </div>
+                <div class="fonts" id="fonts" role="group" aria-label="Lettering"></div>
+                <div class="pair">
+                    <div>
+                        <label for="size">Size</label>
+                        <input id="size" type="range" min="60" max="170" step="5" value="100">
+                    </div>
+                    <div>
+                        <span class="label" id="align-label">Side</span>
+                        <div class="aligns" role="group" aria-labelledby="align-label">
+                            <button type="button" data-align="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h13" /></svg></button>
+                            <button type="button" data-align="center" aria-label="Centre"><svg viewBox="0 0 24 24"><path d="M4 6h16M7.5 12h9M5.5 18h13" /></svg></button>
+                            <button type="button" data-align="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M4 6h16M11 12h9M7 18h13" /></svg></button>
+                        </div>
+                    </div>
+                </div>
+                <span class="label" id="colour-label">Colour of the words</span>
+                <div class="colours" id="colours" role="group" aria-labelledby="colour-label"></div>
+            </section>
+        </div>
+
+        <div class="actions">
+            <button class="save" id="save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+                </svg>Download card</button>
+            <button class="send" id="send" type="button" hidden>Send</button>
+            <p id="status" role="status"></p>
+        </div>
+    </main>
+
+    <!-- the gold pattern behind the red saree -->
+    <svg style="display:none">
+        <symbol id="halo" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="143" /><circle cx="200" cy="200" r="92" />
+            <g transform="rotate(0 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(15 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(30 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(45 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(60 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(75 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(90 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(105 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(120 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(135 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(150 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(165 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(180 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(195 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(210 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(225 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(240 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(255 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(270 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(285 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(300 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(315 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(330 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(345 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(7.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(22.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(37.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(52.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(67.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(82.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(97.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(112.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(127.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(142.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(157.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(172.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(187.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(202.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(217.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(232.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(247.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(262.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(277.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(292.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(307.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(322.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(337.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(352.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(0 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(22.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(45 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(67.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(90 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(112.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(135 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(157.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(180 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(202.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(225 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(247.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(270 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(292.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(315 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(337.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+        </symbol>
+    </svg>
+
+    <script src="cards.js"></script>
+</body>
+
+</html>

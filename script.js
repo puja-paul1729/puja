@@ -129,36 +129,73 @@ if ('IntersectionObserver' in window) {
     }, { rootMargin: '-60px 0px 0px' }).observe(document.getElementById('top'));
 }
 
-// Fade the notes in when a scene scrolls into view.
-const scenes = document.querySelectorAll('.stage, .trait');
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Number the phrases and flowers so the stylesheet can bring them in one after another.
+document.querySelectorAll('.verse, .poem-bn').forEach((verse) => {
+    const phrases = verse.querySelectorAll('span');
+    phrases.forEach((phrase, i) => phrase.style.setProperty('--i', i));
+    verse.parentElement.style.setProperty('--count', phrases.length);
+});
+document.querySelectorAll('.garden svg').forEach((flower, i) => flower.style.setProperty('--i', i));
+
+const canObserve = 'IntersectionObserver' in window;
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Each scene plays once, when it scrolls into view.
+function playOnView(selector, options) {
+    if (!canObserve || lessMotion) return;
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.remove('waiting');
             observer.unobserve(entry.target);
         });
-    }, { threshold: 0.25 });
-    scenes.forEach((scene) => {
+    }, options);
+    document.querySelectorAll(selector).forEach((scene) => {
         scene.classList.add('waiting');
         observer.observe(scene);
     });
 }
-
+playOnView('.stage, .trait, .about-title, .garden, .poem blockquote, .fan, .last-words', { threshold: 0.25 });
 // The door swings open when its top edge has come well into view.
-// Its slow movements rest whenever it is off screen.
-const door = document.querySelector('.door');
-if ('IntersectionObserver' in window) {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        door.classList.add('waiting');
-        const opener = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) return;
-            door.classList.remove('waiting');
-            opener.disconnect();
-        }, { rootMargin: '0px 0px -45% 0px' });
-        opener.observe(door);
-    }
-    new IntersectionObserver(([entry]) => {
-        door.classList.toggle('resting', !entry.isIntersecting);
-    }).observe(door);
+playOnView('.door', { rootMargin: '0px 0px -45% 0px' });
+
+// Looping movements rest whenever their section is off screen.
+if (canObserve) {
+    const rester = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('resting', !entry.isIntersecting));
+    });
+    document.querySelectorAll('.door, .step, .about').forEach((section) => rester.observe(section));
 }
+
+// Phones swipe through the verses and the pictures; a line under each strip shows how far along you are.
+document.querySelectorAll('[data-strip]').forEach((strip) => {
+    const total = strip.children.length;
+    const bar = document.createElement('div');
+    bar.className = 'strip-bar';
+    // both buttons on the left, clear of the floating music button
+    bar.innerHTML = `<button type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+        <span class="strip-count"></span><span class="strip-line"><i></i></span>`;
+    strip.after(bar);
+    const [back, next] = bar.querySelectorAll('button');
+    const line = bar.querySelector('i');
+    const count = bar.querySelector('.strip-count');
+    const step = () => strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    let now = 0;
+
+    function show() {
+        const room = strip.scrollWidth - strip.clientWidth;
+        if (room <= 0) return;
+        now = Math.min(total - 1, Math.round(strip.scrollLeft / step()));
+        line.style.transform = `scaleX(${(1 + (total - 1) * strip.scrollLeft / room) / total})`;
+        count.textContent = `${now + 1} / ${total}`;
+        back.disabled = now === 0;
+        next.disabled = now === total - 1;
+    }
+    const go = (to) => strip.scrollTo({ left: to * step(), behavior: lessMotion ? 'auto' : 'smooth' });
+    back.addEventListener('click', () => go(now - 1));
+    next.addEventListener('click', () => go(now + 1));
+    strip.addEventListener('scroll', show, { passive: true });
+    addEventListener('resize', show);
+    show();
+});

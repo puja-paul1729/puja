@@ -22,12 +22,10 @@
     <!-- Hand-drawn shapes, reused across the page -->
     <svg width="0" height="0" class="defs" aria-hidden="true">
         <symbol id="loop" viewBox="0 0 120 70">
-            <path pathLength="1" d="M4 12C22 44 60 48 66 28 70 12 48 8 48 26 48 48 84 52 112 34" />
-            <path pathLength="1" d="M97 27 113 33 104 48" />
+            <path pathLength="1" d="M4 12C22 44 60 48 66 28 70 12 48 8 48 26 48 48 84 52 112 34L97 27 113 33 104 48" />
         </symbol>
         <symbol id="swoop" viewBox="0 0 120 70">
-            <path pathLength="1" d="M5 58C30 62 72 54 110 16" />
-            <path pathLength="1" d="M92 15 111 15 109 34" />
+            <path pathLength="1" d="M5 58C30 62 72 54 110 16L92 15 111 15 109 34" />
         </symbol>
         <symbol id="star" viewBox="0 0 40 40">
             <path d="M20 4 25 15 37 16 28 24 31 36 20 29 9 36 12 24 3 16 15 15Z" />
@@ -42,6 +40,15 @@
             <path d="M20 16C13 11 15 3 20 3 25 3 27 11 20 16Z" transform="rotate(144 20 20)" />
             <path d="M20 16C13 11 15 3 20 3 25 3 27 11 20 16Z" transform="rotate(216 20 20)" />
             <path d="M20 16C13 11 15 3 20 3 25 3 27 11 20 16Z" transform="rotate(288 20 20)" />
+        </symbol>
+        <g id="marigold">
+            <circle r="21" fill="none" stroke="#f0982a" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 12" pathLength="144" />
+            <circle r="20" fill="#f0982a" />
+            <circle r="12" fill="none" stroke="#f9bd45" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 12" pathLength="108" />
+            <circle r="7" fill="#d9720f" />
+        </g>
+        <symbol id="card-pen" viewBox="0 0 24 24">
+            <path d="M12.5 4H5v16h14v-7.5M10 14.5l.7-3L19 3.2l2 2-8.3 8.3z" />
         </symbol>
         <symbol id="spark" viewBox="0 0 40 40">
             <path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" />
@@ -165,6 +172,7 @@
         <a href="#about">About</a>
         <a href="#poem">Song</a>
         <a href="#pictures">Pictures</a>
+        <a href="cards.html" target="_blank">Cards</a>
     </nav>
 
     <main>
@@ -173,7 +181,7 @@
             <h1 class="cover-word">Promita</h1>
             <p class="cover-name">Promita Paul Puja</p>
             <a class="cover-link" href="#beauty">Meet her</a>
-            <img class="cover-photo" src="image/cut/m2.webp" width="1273" height="1900"
+            <img class="cover-photo" src="image/cut/m2.webp" width="1243" height="1817"
                 alt="Promita in a white and red saree, tucking her hair behind her ear" fetchpriority="high">
             <svg class="ink spark-a">
                 <use href="#spark" />
@@ -193,6 +201,7 @@
             <header class="beauty-intro">
                 <h2>Pictures and verses</h2>
             </header>
+            <div class="deck" data-strip>
             <article class="trait trait-burnt">
                 <div class="trait-photo">
                     <img src="image/story/eyes.webp" width="1500" height="1125" loading="lazy" alt="Promita in a white and red saree, looking into the camera with her head tilted">
@@ -202,7 +211,8 @@
                     <p class="verse" lang="bn"><span>চোখের আলোয় দেখেছিলেম</span> <span>চোখের বাহিরে।</span><br>
                         <span>অন্তরে আজ দেখব,</span> <span>যখন আলোক নাহি রে॥</span></p>
                     <p class="meaning">By the light of my eyes I saw only what lay outside. Today I will look within, now that the light has gone.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=eyes" target="_blank" aria-label="Make a card: Her eyes (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-olive">
@@ -214,7 +224,8 @@
                     <p class="verse" lang="bn"><span>চুল তার কবেকার অন্ধকার বিদিশার নিশা,</span><br>
                         <span>মুখ তার শ্রাবস্তীর কারুকার্য;</span></p>
                     <p class="meaning">Hair like some long-lost night in Vidisha, a face like the carvings of Sravasti.</p>
-                    <p class="poet" lang="bn">জীবনানন্দ দাশ, বনলতা সেন</p>
+                    <p class="poet" lang="bn"><span>জীবনানন্দ দাশ, বনলতা সেন</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=hair" target="_blank" aria-label="Make a card: Her hair (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-plum">
@@ -226,7 +237,8 @@
                     <p class="verse" lang="bn"><span>চাঁদের হাসির বাঁধ ভেঙেছে,</span> <span>উছলে পড়ে আলো।</span><br>
                         <span>ও রজনীগন্ধা,</span> <span>তোমার গন্ধসুধা ঢালো॥</span></p>
                     <p class="meaning">The moon’s smile has burst its banks and the light is spilling over. O tuberose, pour out your scent.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=smile" target="_blank" aria-label="Make a card: Her smile (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-rose">
@@ -239,7 +251,8 @@
                         <span>তোমার আপন রাগে,</span> <span>তোমার গোপন রাগে,</span><br>
                         <span>তোমার তরুণ হাসির</span> <span>অরুণ রাগে…</span></p>
                     <p class="meaning">Leave some colour on me before you go: your own, your secret one, the dawn-red of your laughter.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=saree" target="_blank" aria-label="Make a card: Her colours (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-gold trait-pair">
@@ -252,7 +265,8 @@
                     <p class="verse" lang="bn"><span>আলো আমার, আলো ওগো,</span> <span>আলো ভুবন-ভরা,</span><br>
                         <span>আলো নয়ন-ধোওয়া আমার,</span> <span>আলো হৃদয়-হরা।</span></p>
                     <p class="meaning">Light, my light, light that fills the world, light that washes the eyes, light that steals the heart.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=light" target="_blank" aria-label="Make a card: The lights (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-leaf">
@@ -264,7 +278,8 @@
                     <p class="verse" lang="bn"><span>বাংলার মুখ আমি দেখিয়াছি,</span> <span>তাই আমি পৃথিবীর রূপ</span><br>
                         <span>খুঁজিতে যাই না আর…</span></p>
                     <p class="meaning">I have seen the face of Bengal, and so I no longer go looking for the beauty of the world.</p>
-                    <p class="poet" lang="bn">জীবনানন্দ দাশ, রূপসী বাংলা</p>
+                    <p class="poet" lang="bn"><span>জীবনানন্দ দাশ, রূপসী বাংলা</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=trees" target="_blank" aria-label="Make a card: Under the trees (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-plum">
@@ -276,7 +291,8 @@
                     <p class="verse" lang="bn"><span>দাঁড়িয়ে আছ তুমি</span> <span>আমার গানের ও পারে—</span><br>
                         <span>আমার সুরগুলি পায় চরণ,</span> <span>আমি পাই নে তোমারে।</span></p>
                     <p class="meaning">You stand on the far side of my song. My tunes can reach your feet, but I cannot reach you.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=away" target="_blank" aria-label="Make a card: Far away (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-burnt">
@@ -288,7 +304,8 @@
                     <p class="verse" lang="bn"><span>আনন্দধারা বহিছে ভুবনে,</span><br>
                         <span>দিনরজনী কত অমৃতরস</span> <span>উথলি যায় অনন্ত গগনে॥</span></p>
                     <p class="meaning">A stream of joy runs through the world. Day and night its sweetness spills across an endless sky.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=festival" target="_blank" aria-label="Make a card: The festival (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-olive">
@@ -300,7 +317,8 @@
                     <p class="verse" lang="bn"><span>আমার এই পথ-চাওয়াতেই আনন্দ।</span><br>
                         <span>খেলে যায় রৌদ্র ছায়া,</span> <span>বর্ষা আসে বসন্ত॥</span></p>
                     <p class="meaning">My joy is only in watching the road, while sun and shade play past, and the rains come, and the spring.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=gate" target="_blank" aria-label="Make a card: At the gate (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-gold">
@@ -312,7 +330,8 @@
                     <p class="verse" lang="bn"><span>আহা, আজি এ বসন্তে</span> <span>এত ফুল ফুটে,</span><br>
                         <span>এত বাঁশি বাজে,</span> <span>এত পাখি গায়…</span></p>
                     <p class="meaning">Ah, this spring, so many flowers open, so many flutes play, so many birds sing.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=wall" target="_blank" aria-label="Make a card: The yellow wall (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
             <article class="trait trait-burnt">
@@ -324,9 +343,11 @@
                     <p class="verse" lang="bn"><span>তুমি রবে নীরবে হৃদয়ে মম</span><br>
                         <span>নিবিড় নিভৃত পূর্ণিমানিশীথিনী-সম॥</span></p>
                     <p class="meaning">You will stay in my heart, in silence, like a deep and hidden full-moon night.</p>
-                    <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                    <p class="poet" lang="bn"><span>রবীন্দ্রনাথ ঠাকুর</span>
+                        <a class="verse-card" lang="en" href="cards.html?card=calm" target="_blank" aria-label="Make a card: The quiet (opens a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#card-pen" /></svg>Make a card</a></p>
                 </div>
             </article>
+            </div>
         </section>
 
         <!-- 3. Template 2: the door, the yellow outline, the pink arrows -->
@@ -392,8 +413,9 @@
                 <p class="note n4">Purple<br>kind of day <svg class="arrow">
                         <use href="#swoop" />
                     </svg></p>
-                <svg class="doodle d1">
-                    <use href="#star" />
+                <svg class="doodle sun d1" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="13" />
+                    <path d="M40 5v13M40 62v13M5 40h13M62 40h13M15.5 15.5l9 9M55.5 55.5l9 9M64.5 15.5l-9 9M24.5 55.5l-9 9" />
                 </svg>
                 <svg class="doodle d2">
                     <use href="#star" />
@@ -401,14 +423,26 @@
                 <svg class="doodle d3">
                     <use href="#flower" />
                 </svg>
+                <svg class="pot" viewBox="0 0 160 250" aria-hidden="true">
+                    <g class="plant">
+                        <path class="pot-stem" d="M80 160C78 120 82 90 78 44M80 160C74 128 56 108 38 92M82 160C88 130 104 112 124 98" />
+                        <path class="pot-leaf" d="M79 118C62 116 54 104 52 92 68 92 78 102 79 118ZM81 104C98 102 106 90 108 76 92 78 82 88 81 104ZM74 150C54 154 38 146 30 132 48 128 66 134 74 150ZM88 150C108 154 124 146 132 134 114 128 96 134 88 150Z" />
+                        <g transform="translate(78 36)"><use href="#marigold" /></g>
+                        <g transform="translate(34 86) scale(.82)"><use href="#marigold" /></g>
+                        <g transform="translate(127 92) scale(.88)"><use href="#marigold" /></g>
+                    </g>
+                    <path class="pot-clay" d="M37 172H123L113 262H47Z" />
+                    <path class="pot-rim" d="M29 150H131V174H29Z" />
+                    <path class="pot-pen" d="M50 196c6-9 12-9 18 0s12 9 18 0 12-9 18 0" />
+                </svg>
             </div>
         </section>
 
         <!-- 5. Template 5: signature heading, black loops, flowers -->
         <section class="about" id="about">
-            <h2 class="about-title">About me</h2>
+            <h2 class="about-title"><span>About me</span></h2>
             <div class="stage">
-                <img class="figure" src="image/cut/m4.webp" width="1042" height="1900" loading="lazy"
+                <img class="figure" src="image/cut/m4.webp" width="1023" height="1819" loading="lazy"
                     alt="Promita in a pale pink embroidered dress, her long hair over one shoulder">
                 <p class="note n1">pale pink, and a lot<br>of tiny embroidery <svg class="arrow">
                         <use href="#loop" />
@@ -474,31 +508,41 @@
 
         <!-- 7. Everything else -->
         <section class="wall" id="pictures">
-            <h2>More of me</h2>
-            <div class="wall-grid">
+            <h2 lang="bn">নানা রঙে</h2>
+            <div class="wall-grid" data-strip>
                 <button class="tile t-sun" type="button"><img src="image/cut/m9.webp" width="1490" height="1900" loading="lazy"
                         alt="Promita shading her eyes from the sun"><span lang="bn">ওরে কি রৌদ্দুর রে</span></button>
-                <button class="tile t-gate" type="button"><img src="image/cut/m1.webp" width="1110" height="1900" loading="lazy"
-                        alt="Promita in a white and red saree, holding a phone"><span>Come on in</span></button>
+                <button class="tile t-gate" type="button"><img src="image/cut/m1.webp" width="1028" height="1649" loading="lazy"
+                        alt="Promita in a white and red saree, one hand raised, holding a phone in the other"><span lang="bn">এসো হে বৈশাখ</span></button>
                 <button class="tile t-sky" type="button"><img src="image/cut/m6.webp" width="1615" height="1900" loading="lazy"
-                        alt="Promita pointing at the badge on her Argentina shirt"><span>Vamos,
-                        Argentina</span></button>
+                        alt="Promita pointing at the badge on her Argentina shirt"><span lang="bn">আর্জেন্টিনা</span></button>
                 <button class="tile t-rose" type="button"><img src="image/cut/m8.webp" width="1900" height="1615" loading="lazy"
-                        alt="Promita in a pink veil with red powder on her cheeks, looking down"><span>Colour
-                        everywhere</span></button>
+                        alt="Promita in a pink veil with red powder on her cheeks, looking down"><span lang="bn">লাজে রাঙা</span></button>
                 <button class="tile t-leaf" type="button"><img src="image/cut/m13.webp" width="1737" height="1900" loading="lazy"
-                        alt="Promita in a purple kurta, looking to one side"><span>Looking that way</span></button>
-                <button class="tile t-clay" type="button"><img src="image/cut/m3.webp" width="936" height="1833" loading="lazy"
-                        alt="Promita in a white and red saree, looking down"><span>A quiet second</span></button>
+                        alt="Promita in a purple kurta, looking to one side"><span lang="bn">দূরে কোথায়</span></button>
+                <button class="tile t-clay" type="button"><img src="image/cut/m3.webp" width="831" height="1576" loading="lazy"
+                        alt="Promita in a white and red saree, looking down"><span lang="bn">আনমনে</span></button>
                 <button class="tile t-navy" type="button"><img src="image/cut/m7.webp" width="1349" height="1900" loading="lazy"
-                        alt="Promita in an Argentina shirt"><span>Match day</span></button>
+                        alt="Promita in an Argentina shirt"><span lang="bn">২০২৬ বিশ্বকাপ</span></button>
                 <button class="tile t-plum" type="button"><img src="image/cut/m14.webp" width="1522" height="1900" loading="lazy"
-                        alt="Promita in a bright pink saree, chin on her hand, smiling"><span>Pink, then more
-                        pink</span></button>
+                        alt="Promita in a bright pink saree, chin on her hand, smiling"><span lang="bn">আবির মাখা হাসি</span></button>
             </div>
         </section>
 
-        <!-- 8. Last picture: evening, a round table, one more verse -->
+        <!-- 8. Cards: each one opens the card page in a new tab -->
+        <section class="cards" id="cards">
+            <h2>Take a card,<br>or wish me</h2>
+            <div class="fan">
+                <a href="cards.html?card=eyes" target="_blank"><img src="image/card/sample-eyes.webp" width="540" height="756" loading="lazy" alt="Her eyes, with a verse by Tagore. Opens in a new tab"></a>
+                <a href="cards.html?card=sun" target="_blank"><img src="image/card/sample-sun.webp" width="540" height="756" loading="lazy" alt="A wish card in yellow. Opens in a new tab"></a>
+                <a href="cards.html?card=festival" target="_blank"><img src="image/card/sample-festival.webp" width="540" height="756" loading="lazy" alt="The festival, with a verse by Tagore. Opens in a new tab"></a>
+                <a href="cards.html?card=devi" target="_blank"><img src="image/card/sample-devi.webp" width="540" height="756" loading="lazy" alt="A wish card in red and gold. Opens in a new tab"></a>
+                <a href="cards.html?card=away" target="_blank"><img src="image/card/sample-away.webp" width="540" height="756" loading="lazy" alt="Far away, with a verse by Tagore. Opens in a new tab"></a>
+            </div>
+            <p class="fan-links"><a href="cards.html" target="_blank">Make a verse card</a> <a href="cards.html?card=devi" target="_blank">Write me a wish</a></p>
+        </section>
+
+        <!-- 9. Last picture: evening, a round table, one more verse -->
         <section class="last" id="last">
             <div class="last-words">
                 <h2>Face to face</h2>
