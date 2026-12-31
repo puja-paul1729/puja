@@ -155,7 +155,7 @@ function playOnView(selector, options) {
         observer.observe(scene);
     });
 }
-playOnView('.stage, .trait, .about-title, .garden, .poem blockquote, .fan, .last-words', { threshold: 0.25 });
+playOnView('.stage, .trait, .about-title, .garden, .poem blockquote, .light-words, .fan, .birthday, .last-words', { threshold: 0.25 });
 // The door swings open when its top edge has come well into view.
 playOnView('.door', { rootMargin: '0px 0px -45% 0px' });
 
@@ -166,6 +166,43 @@ if (canObserve) {
     });
     document.querySelectorAll('.door, .step, .about').forEach((section) => rester.observe(section));
 }
+
+// Her portrait in dots of light is a page inside this one. It is told where the mouse is,
+// so her eyes follow it over the words beside her too.
+const portrait = document.getElementById('portrait');
+document.getElementById('light').addEventListener('pointermove', (event) => {
+    const corner = portrait.getBoundingClientRect();
+    portrait.contentWindow.postMessage({ look: [event.clientX - corner.left, event.clientY - corner.top] }, '*');
+});
+
+// Her birthday: the garland along the top, and how old she is today. The sums are in years.js.
+const garland = document.getElementById('garland');
+function hangGarland() {
+    const { width } = garland.getBoundingClientRect();
+    if (!width) return;
+    const swags = width > 900 ? 3 : 2;
+    const sag = width / swags * .2;
+    const pins = Array.from({ length: swags + 1 }, (_, i) => ({ x: (i / swags) * width, y: 6, sag }));
+    pins[swags].x = width - sag * .5;
+    birthday.garland(garland, pins, width > 900 ? 84 : 46);
+}
+new ResizeObserver(hangGarland).observe(garland);
+
+function showBirthday() {
+    const now = birthday.now();
+    const { days, years, at } = birthday.next(now);
+    // a number stays on the same line as its word
+    const age = birthday.list(birthday.parts(birthday.age(now))).replace(/(\d) /g, '$1\u00a0');
+    document.getElementById('age').textContent = days ? `Puja is ${age} old.` : `Puja is ${years} today.`;
+    document.getElementById('age-next').textContent = days ? `${birthday.plural(days, 'day')} until ${birthday.name(at, { weekday: 'long' })}, ${birthday.date(at)}.` : '';
+    if (days) return;
+    // on the day itself, the cover leads to her birthday page
+    const link = document.querySelector('.cover-link');
+    link.textContent = 'Her birthday is today';
+    link.href = 'birthday.html';
+    link.target = '_blank';
+}
+showBirthday();
 
 // Phones swipe through the verses and the pictures; a line under each strip shows how far along you are.
 document.querySelectorAll('[data-strip]').forEach((strip) => {

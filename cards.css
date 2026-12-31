@@ -1,17 +1,6 @@
 /* The card page. Shares its fonts and basics with style.css. */
 
 body { background: #cddad8; color: #173b40; }
-.card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .3rem var(--pad);
-    background: #f5efe6;
-    color: #4a3b2c;
-}
-.card-top a { padding: .5rem 0; font: italic 500 1.35rem/1.2 'Cormorant Garamond', serif; text-decoration: none; }
-.card-top a:hover { color: #a34e3a; }
-.card-top .card-home { font: 500 1.6rem/1.2 'Cormorant Garamond', serif; color: #a34e3a; }
 
 .studio {
     display: grid;
@@ -62,10 +51,13 @@ body { background: #cddad8; color: #173b40; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; align-items: start; }
 
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: .65rem; }
-.studio[data-mode='verse'] [data-for='wish'], .studio[data-mode='wish'] [data-for='verse'] { display: none; }
+.studio:not([data-mode='verse']) [data-for='verse'], .studio:not([data-mode='wish']) [data-for='wish'], .studio:not([data-mode='birthday']) [data-for='birthday'] { display: none; }
 .pick { aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; background: #f5efe6; cursor: pointer; }
-.pick img { width: 100%; height: 100%; }
+.pick :is(img, canvas) { display: block; width: 100%; height: 100%; }
 .pick[aria-pressed='true'] { outline: 3px solid #a34e3a; outline-offset: 2px; }
+/* birthday designs are shown whole, as small cards */
+.picks[data-for='birthday'] { grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); }
+[data-for='birthday'] .pick:not(.pick-own) { aspect-ratio: 5 / 7; }
 
 .pick-own { grid-column: span 2; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; gap: .45rem; border: 1px dashed #173b40; background: none center / cover; color: #173b40; font: 500 1rem/1.15 Karla, sans-serif; text-align: left; }
 .pick-own svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -123,7 +115,7 @@ body { background: #cddad8; color: #173b40; }
     .panel-head { justify-content: flex-end; margin-block: -.6rem -.5rem; }
     .panel-head:not(:has(.plain:not([hidden]))) { display: none; }
     .panel[data-panel='words'] textarea { min-height: 0; height: 7rem; }
-    .picks { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); }
+    .picks, .picks[data-for='birthday'] { grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); }
     .photo-tools { order: -1; margin: 0 0 .8rem; }
     .actions { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--pad) * -1); padding: .7rem var(--pad) calc(.7rem + env(safe-area-inset-bottom)); margin-top: 1rem; background: #cddad8; }
     .actions .save { flex: 1; }

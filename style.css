@@ -133,9 +133,23 @@ a { color: inherit; }
 .nav.away { translate: 0 -110%; visibility: hidden; }
 .nav a { padding: .5rem; font: italic 500 1.45rem/1.2 'Cormorant Garamond', serif; text-decoration: none; }
 .nav a:hover { color: #a34e3a; }
+.nav-cake svg { display: none; }
 .nav .nav-name { margin-right: auto; font: 500 1.6rem/1 'Cormorant Garamond', serif; color: #a34e3a; }
 section { scroll-margin-top: 2.9rem; }
 #top { scroll-margin-top: 0; }
+
+/* the bar on the card page and the birthday page */
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .3rem var(--pad);
+    background: #f5efe6;
+    color: #4a3b2c;
+}
+.card-top a { padding: .5rem 0; font: italic 500 1.35rem/1.2 'Cormorant Garamond', serif; text-decoration: none; }
+.card-top a:hover { color: #a34e3a; }
+.card-top .card-home { font: 500 1.6rem/1.2 'Cormorant Garamond', serif; color: #a34e3a; }
 
 /* ---------- Beauty: the earlier page's look ---------- */
 .beauty {
@@ -444,6 +458,24 @@ section { scroll-margin-top: 2.9rem; }
 .poem-en { margin-top: 2rem; font: italic 400 clamp(1.3rem, 2vw, 1.7rem)/1.5 'Cormorant Garamond', serif; color: #dfc89d; }
 .poem-for { margin-top: 2rem; font-family: 'Tiro Bangla', serif; }
 
+/* ---------- Her portrait in dots of light ---------- */
+.light {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    align-items: center;
+    padding-left: max(var(--pad), calc(50% - 44rem));
+    background: radial-gradient(ellipse 60% 75% at 66% 45%, #2b1333, #0d0613 78%);
+    color: #ffe9d2;
+    font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif;
+    overflow: hidden;
+}
+.light-words { --accent: #ffb37a; position: relative; z-index: 1; padding-block: 4rem; }
+.light h2 { font: italic 400 clamp(3rem, 5.4vw, 5rem)/1 'Cormorant Garamond', serif; letter-spacing: -.02em; }
+.light .verse { font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+.light-open { display: inline-block; margin-top: 1.6rem; padding-block: .6rem; font: 500 1.1rem Karla, sans-serif; text-underline-offset: .3em; }
+/* the dots thin out towards the sides instead of ending at an edge */
+.light-frame { display: block; width: 100%; height: clamp(32rem, calc(100svh - 2.9rem), 60rem); border: 0; -webkit-mask: linear-gradient(90deg, #0000, #000 16% 84%, #0000); mask: linear-gradient(90deg, #0000, #000 16% 84%, #0000); }
+
 /* ---------- 5. Picture wall ---------- */
 .wall { padding: clamp(4rem, 8vw, 7rem) var(--pad); }
 .wall h2 {
@@ -521,6 +553,36 @@ section { scroll-margin-top: 2.9rem; }
 .fan-links a { padding: .8rem 1.6rem; border: 1px solid #a34e3a; border-radius: 999px; background: #a34e3a; color: #fff; font-weight: 500; font-size: 1.1rem; text-decoration: none; }
 .fan-links a:hover { background: #8a3e2d; }
 .fan-links a + a { background: none; border-color: currentColor; color: inherit; }
+
+/* ---------- Her birthday ---------- */
+.birthday {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    /* the tail of the big "y" has the last column to itself */
+    grid-template-columns: 1fr 1fr 21%;
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+    padding: clamp(5rem, 7.6vw, 8.2rem) max(var(--pad), calc(50% - 40rem)) clamp(4rem, 7vw, 6.5rem);
+    background: #b01e5c;
+    color: #fff;
+    overflow: hidden;
+}
+/* the date goes from edge to edge */
+.birthday h2 { grid-column: 1 / -1; margin-left: -.02em; font: 400 min(43.5vw, 40rem)/.78 'Instrument Serif', serif; letter-spacing: -.05em; white-space: nowrap; color: var(--butter); }
+.birthday .verse { --accent: var(--butter); margin-top: 0; }
+.birthday .poet { font-family: 'Tiro Bangla', serif; }
+.birthday-age p { max-width: 26rem; font: 400 clamp(1.9rem, 3vw, 2.7rem)/1.1 'Instrument Serif', serif; letter-spacing: -.02em; }
+.birthday-age p + p { margin-top: .9rem; font: 400 1.15rem/1.5 Karla, sans-serif; letter-spacing: 0; text-wrap: balance; }
+.birthday-age a { display: inline-block; margin-top: 1.8rem; padding: .8rem 1.6rem; border-radius: 999px; background: var(--butter); color: #6b0f36; font-weight: 500; font-size: 1.1rem; text-decoration: none; }
+.birthday-age a:hover { background: #fff; }
+.birthday a:focus-visible { outline-color: #fff; }
+
+/* the garland, here and on the birthday page: one marigold for each of her years, and a bud for the next (years.js) */
+.garland { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.garland .string { fill: none; stroke: var(--butter); stroke-width: 2; }
+.flower.light { --petal: #f7c331; --inner: #fde07a; --heart: #e39a12; }
+.flower .open { transition: scale .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 60ms); }
+.waiting .flower .open { scale: 0; }
 
 /* ---------- 6. Last picture: she looks across the table at the verse ---------- */
 .last {
@@ -647,8 +709,11 @@ section { scroll-margin-top: 2.9rem; }
     .spark-c { right: 5%; top: 39%; }
 
     .nav { justify-content: space-between; gap: 0; padding-inline: clamp(.4rem, 2.5vw, .75rem); }
-    .nav a { padding: .7rem clamp(.2rem, 1.2vw, .4rem); font-size: clamp(1.12rem, 5.1vw, 1.35rem); }
-    .nav .nav-name { margin-right: 0; font-size: clamp(1.2rem, 5.6vw, 1.45rem); }
+    .nav a { padding: .7rem clamp(.2rem, 1.2vw, .4rem); font-size: clamp(1rem, 4.8vw, 1.35rem); }
+    .nav .nav-name { margin-right: 0; font-size: clamp(1.1rem, 5.3vw, 1.45rem); }
+    /* no room for one more word, so the birthday is a cake */
+    .nav-cake svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-cake span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     /* the verses are cards to swipe: photo on top, words underneath */
     .beauty { padding: 4rem 0 2.5rem; }
@@ -688,6 +753,14 @@ section { scroll-margin-top: 2.9rem; }
     .poem-bn { font-size: clamp(1.25rem, 5.8vw, 2rem); }
     .poem-en { max-width: 22rem; margin-inline: auto; text-wrap: balance; }
     .poem-en br { display: none; }
+
+    /* the verse, then her */
+    .light { display: block; padding: 3.5rem 0 0; }
+    .light-words { padding: 0 var(--pad); }
+    .light h2 { font-size: 14vw; }
+    .light .verse { font-size: clamp(1.35rem, 6.1vw, 2rem); }
+    .light-open { margin-top: .8rem; }
+    .light-frame { height: min(150vw, 92svh); -webkit-mask: linear-gradient(#0000, #000 15%); mask: linear-gradient(#0000, #000 15%); }
 
     /* greeting, verse, then her; notes sit in the space on the left */
     .door-scene { display: block; padding: 3.5rem var(--pad) 0; text-align: center; }
@@ -761,6 +834,10 @@ section { scroll-margin-top: 2.9rem; }
     .fan a:nth-child(4) { --r: 8deg; --y: 1rem; }
     .fan-links { margin-top: 3.6rem; }
     .fan-links a { flex: 1 1 100%; text-align: center; }
+
+    .birthday { display: block; padding-block: 18vw 3.5rem; }
+    .birthday h2 { font-size: 45vw; }
+    .birthday > div { margin-top: 2.2rem; }
 
     .last { display: block; padding-inline: 0; }
     .last-words { padding: 0 var(--pad) 3.5rem; }

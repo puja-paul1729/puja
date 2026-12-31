@@ -42,10 +42,13 @@
             <path d="M20 16C13 11 15 3 20 3 25 3 27 11 20 16Z" transform="rotate(288 20 20)" />
         </symbol>
         <g id="marigold">
-            <circle r="21" fill="none" stroke="#f0982a" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 12" pathLength="144" />
-            <circle r="20" fill="#f0982a" />
-            <circle r="12" fill="none" stroke="#f9bd45" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 12" pathLength="108" />
-            <circle r="7" fill="#d9720f" />
+            <circle r="21" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 12" pathLength="144" style="stroke: var(--petal, #f0982a)" />
+            <circle r="20" style="fill: var(--petal, #f0982a)" />
+            <circle r="12" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 12" pathLength="108" style="stroke: var(--inner, #f9bd45)" />
+            <circle r="7" style="fill: var(--heart, #d9720f)" />
+        </g>
+        <g id="bud">
+            <path fill="#7da448" d="M-22-1C-20-26-8-35 0-35 8-35 20-26 22-1 15-13 8-5 0-15-8-5-15-13-22-1Z" />
         </g>
         <symbol id="card-pen" viewBox="0 0 24 24">
             <path d="M12.5 4H5v16h14v-7.5M10 14.5l.7-3L19 3.2l2 2-8.3 8.3z" />
@@ -173,6 +176,7 @@
         <a href="#poem">Song</a>
         <a href="#pictures">Pictures</a>
         <a href="cards.html" target="_blank">Cards</a>
+        <a class="nav-cake" href="birthday.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20v-7.5h15V20M2.5 20h19M4.5 16c1.9 1.6 3.1 1.6 5 0 1.9 1.6 3.1 1.6 5 0 1.9 1.6 3.1 1.6 5 0M12 12.5V9M12 6.5C10.3 5.2 11.5 3.8 12 2.5 12.5 3.8 13.7 5.2 12 6.5Z" /></svg><span>Birthday</span></a>
     </nav>
 
     <main>
@@ -506,7 +510,21 @@
                 Song by Kazi Nazrul Islam</p>
         </section>
 
-        <!-- 7. Everything else -->
+        <!-- 7. Her portrait in dots of light. It is a page of its own (puja-3d.html); here it runs without its songs -->
+        <section class="light" id="light">
+            <div class="light-words">
+                <h2>She looks back</h2>
+                <p class="verse" lang="bn"><span>প্রহরশেষের আলোয় রাঙা</span> <span>সেদিন চৈত্রমাস—</span><br>
+                        <span>তোমার চোখে দেখেছিলাম</span> <span>আমার সর্বনাশ॥</span></p>
+                <p class="meaning">That day in Chaitra, red with the last light of the hour, I saw my ruin in your eyes.</p>
+                <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+                <a class="light-open" href="puja-3d.html" target="_blank">Full screen, with songs</a>
+            </div>
+            <iframe class="light-frame" id="portrait" src="puja-3d.html?embed" loading="lazy"
+                title="Her portrait in dots of light. She looks where you point."></iframe>
+        </section>
+
+        <!-- 8. Everything else -->
         <section class="wall" id="pictures">
             <h2 lang="bn">নানা রঙে</h2>
             <div class="wall-grid" data-strip>
@@ -529,7 +547,7 @@
             </div>
         </section>
 
-        <!-- 8. Cards: each one opens the card page in a new tab -->
+        <!-- 9. Cards: each one opens the card page in a new tab -->
         <section class="cards" id="cards">
             <h2>Take a card,<br>or wish me</h2>
             <div class="fan">
@@ -542,7 +560,27 @@
             <p class="fan-links"><a href="cards.html" target="_blank">Make a verse card</a> <a href="cards.html?card=devi" target="_blank">Write me a wish</a></p>
         </section>
 
-        <!-- 9. Last picture: evening, a round table, one more verse -->
+        <!-- 10. Her birthday: a garland with one marigold for each of her years. The cards are on birthday.html -->
+        <section class="birthday" id="birthday">
+            <svg class="garland" id="garland" aria-hidden="true"></svg>
+            <h2>17 May</h2>
+            <div>
+                <p class="verse" lang="bn"><span>জন্মদিন আসে বারে বারে</span><br>
+                        <span>মনে করাবারে—</span><br>
+                        <span>এ জীবন নিত্যই নূতন</span><br>
+                        <span>প্রতি প্রাতে আলোকিত</span> <span>পুলকিত</span><br>
+                        <span>দিনের মতন।</span></p>
+                <p class="meaning">The birthday comes again and again to remind us that this life is always new, like the day, lit and thrilled every morning.</p>
+                <p class="poet" lang="bn">রবীন্দ্রনাথ ঠাকুর</p>
+            </div>
+            <div class="birthday-age">
+                <p id="age"></p>
+                <p id="age-next"></p>
+                <a href="birthday.html" target="_blank">Her birthday cards</a>
+            </div>
+        </section>
+
+        <!-- 11. Last picture: evening, a round table, one more verse -->
         <section class="last" id="last">
             <div class="last-words">
                 <h2>Face to face</h2>
@@ -578,6 +616,7 @@
         </div>
     </dialog>
 
+    <script src="years.js"></script>
     <script src="script.js"></script>
 </body>
 

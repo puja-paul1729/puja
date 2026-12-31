@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noimageindex">
+    <title>Puja’s birthday, 17 May</title>
+    <meta name="description" content="How old Puja is today, and birthday cards to write on.">
+    <meta name="theme-color" content="#f5efe6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Instrument+Serif&family=Karla:wght@400;500&family=Mrs+Saint+Delafield&family=Galada&family=Tiro+Bangla&family=Hind+Siliguri:wght@700&family=Patrick+Hand+SC&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23c22a3a' d='M20 35C8 26 3 19 5 12 8 4 17 6 20 14 23 6 33 4 35 12 37 20 31 27 20 35Z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="birthday.css">
+</head>
+
+<body>
+    <!-- Hand-drawn shapes, the same as on the main page -->
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+        <g id="marigold">
+            <circle r="21" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 12" pathLength="144" style="stroke: var(--petal, #f0982a)" />
+            <circle r="20" style="fill: var(--petal, #f0982a)" />
+            <circle r="12" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 12" pathLength="108" style="stroke: var(--inner, #f9bd45)" />
+            <circle r="7" style="fill: var(--heart, #d9720f)" />
+        </g>
+        <g id="bud">
+            <path fill="#7da448" d="M-22-1C-20-26-8-35 0-35 8-35 20-26 22-1 15-13 8-5 0-15-8-5-15-13-22-1Z" />
+        </g>
+        <symbol id="shiuli" viewBox="0 0 40 40">
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(0 20 20)" />
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(60 20 20)" />
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(120 20 20)" />
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(180 20 20)" />
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(240 20 20)" />
+            <path d="M20 18C14 13 14 5 19 3 24 3 27 8 24 11 26 13 23 17 20 18Z" transform="rotate(300 20 20)" />
+            <circle cx="20" cy="20" r="3.6" />
+        </symbol>
+    </svg>
+
+    <header class="card-top">
+        <a class="card-home" href="index.html">Promita</a>
+        <a href="index.html#pictures">Back to the pictures</a>
+    </header>
+
+    <main>
+        <!-- 1. Her age. She holds up a garland with one marigold for each year; the next one is still a bud. -->
+        <section class="age" id="age">
+            <div class="age-words">
+                <p class="age-when" id="when">Wednesday, 17 May 2006</p>
+                <h1 id="line">Puja’s birthday</h1>
+                <p class="age-clock" id="clock"></p>
+                <p class="age-facts" id="facts"></p>
+                <div class="age-day">
+                    <label for="day">Her age on another day</label>
+                    <input id="day" type="date">
+                    <button id="back" type="button" hidden>Back to today</button>
+                </div>
+            </div>
+            <img class="age-photo" id="holder" src="image/cut/m1.webp" width="1028" height="1649" fetchpriority="high"
+                alt="Promita in a white and red saree, one hand raised, holding up a garland of marigolds">
+            <svg class="garland" id="garland" aria-hidden="true"></svg>
+        </section>
+
+        <!-- 2. The cards, one at a time. How they look is in card-art.js. -->
+        <section class="wishes" id="wishes">
+            <div class="wishes-head">
+                <h2>Card by card</h2>
+                <p id="wishes-for"></p>
+            </div>
+            <div class="pile" id="pile" role="group" aria-label="Birthday cards" tabindex="0"></div>
+            <div class="wishes-words" id="words">
+                <h3></h3>
+                <p class="meaning"></p>
+                <p class="poet" lang="bn"></p>
+            </div>
+            <div class="wishes-bar">
+                <button type="button" id="earlier" aria-label="Card before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+                <span id="count"></span>
+                <button type="button" id="later" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+                <a id="write" href="cards.html?card=birthday" target="_blank">Write on this card</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- the gold pattern behind the red saree, for the garland card -->
+    <svg style="display:none">
+        <symbol id="halo" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="143" /><circle cx="200" cy="200" r="92" />
+            <g transform="rotate(0 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(15 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(30 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(45 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(60 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(75 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(90 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(105 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(120 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(135 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(150 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(165 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(180 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(195 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(210 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(225 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(240 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(255 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(270 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(285 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(300 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(315 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(330 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(345 200 200)"><path d="M200 48C186 36 188 18 200 6 212 18 214 36 200 48ZM200 40V24" /></g>
+            <g transform="rotate(7.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(22.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(37.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(52.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(67.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(82.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(97.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(112.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(127.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(142.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(157.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(172.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(187.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(202.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(217.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(232.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(247.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(262.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(277.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(292.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(307.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(322.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(337.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(352.5 200 200)"><circle class="dot" cx="200" cy="28" r="2.4" /></g>
+            <g transform="rotate(0 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(22.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(45 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(67.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(90 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(112.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(135 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(157.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(180 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(202.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(225 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(247.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(270 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(292.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(315 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+            <g transform="rotate(337.5 200 200)"><path d="M200 106C178 92 182 70 200 60 218 70 222 92 200 106ZM200 98C191 90 192 80 200 74 208 80 209 90 200 98Z" /></g>
+        </symbol>
+    </svg>
+
+    <script src="years.js"></script>
+    <script src="card-art.js"></script>
+    <script src="birthday.js"></script>
+</body>
+
+</html>
